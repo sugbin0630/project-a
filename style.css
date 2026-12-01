@@ -1,0 +1,39 @@
+:root {
+  --bg: #f6f6f4; --card: #fff; --fg: #1c1c1a; --muted: #6b6b66; --line: #dcdcd6;
+  --accent: #1a5fd0; --accent-fg: #fff; --ok: #1b7f3b; --warn: #b26a00; --bad: #b3261e;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #121212; --card: #1d1d1c; --fg: #ececea; --muted: #9a9a94; --line: #34342f;
+          --accent: #6ea2ff; --accent-fg: #0b1a33; --ok: #58c67a; --warn: #e0a64a; --bad: #f2827a; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.5 system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; }
+main { max-width: 720px; margin: 0 auto; padding: 16px max(16px, env(safe-area-inset-left)) 40px; }
+h1 { font-size: 1.6rem; margin: 8px 0 4px; }
+h2 { font-size: 1.1rem; margin: 0 0 10px; }
+h3 { font-size: 1rem; margin: 18px 0 8px; }
+.muted { color: var(--muted); font-size: .92rem; margin: 6px 0; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin: 14px 0; }
+.row { display: flex; gap: 10px; margin: 10px 0; }
+.row > * { flex: 1; }
+.btn { display: inline-block; text-align: center; padding: 13px 16px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--card); color: var(--fg); font: inherit; cursor: pointer; user-select: none; }
+.btn.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); font-weight: 600; }
+.btn.small { padding: 6px 12px; font-size: .9rem; }
+.btn:disabled, .btn.disabled { opacity: .45; pointer-events: none; }
+progress { width: 100%; height: 10px; margin: 10px 0 0; }
+canvas { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.books { list-style: none; padding: 0; margin: 0 0 10px; display: grid; gap: 8px; }
+.books li { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+.books li.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.books .name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+.books .meta { color: var(--muted); font-size: .85rem; }
+.alts { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; }
+.alt { flex: 0 0 auto; width: 96px; text-align: center; font-size: .82rem; cursor: pointer; }
+.alt img { width: 96px; height: 128px; object-fit: cover; object-position: top; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.ok { color: var(--ok); } .warn { color: var(--warn); } .bad { color: var(--bad); }
+footer { margin-top: 24px; font-size: .82rem; }
+a { color: var(--accent); }
+[hidden] { display: none !important; }

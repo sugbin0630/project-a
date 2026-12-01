@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Book Finder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Book Finder</h1>
+    <p class="muted">책 PDF를 올리고, 책의 일부분을 사진으로 찍으면 같은 페이지를 찾아 드려요.
+      모든 처리는 이 기기 안에서만 이루어지며 PDF와 사진은 어디에도 업로드되지 않습니다.</p>
+  </header>
+
+  <section class="card" id="book-card">
+    <h2>1. 책 PDF</h2>
+    <ul id="books" class="books"></ul>
+    <label class="btn" for="pdf-input">PDF 올리기</label>
+    <input id="pdf-input" type="file" accept="application/pdf,.pdf" hidden>
+    <div id="index-box" hidden>
+      <progress id="bar" max="100" value="0"></progress>
+      <p id="index-text" class="muted"></p>
+      <button id="cancel-index" class="btn small">중지</button>
+    </div>
+  </section>
+
+  <section class="card" id="photo-card">
+    <h2>2. 사진으로 찾기</h2>
+    <p id="active-book" class="muted">먼저 책을 선택하거나 PDF를 올려 주세요.</p>
+    <div class="row">
+      <label class="btn primary" for="cam-input">촬영</label>
+      <label class="btn" for="gal-input">갤러리</label>
+    </div>
+    <input id="cam-input" type="file" accept="image/*" capture="environment" hidden>
+    <input id="gal-input" type="file" accept="image/*" hidden>
+    <progress id="search-bar" max="100" value="0" hidden></progress>
+    <p id="status" class="muted" role="status"></p>
+  </section>
+
+  <section class="card" id="result" hidden>
+    <h2 id="res-title"></h2>
+    <p id="res-sub" class="muted"></p>
+    <canvas id="res-canvas"></canvas>
+    <button id="deep" class="btn" hidden>더 정밀하게 다시 찾기 (시간이 더 걸려요)</button>
+    <div class="row">
+      <button id="prev" class="btn">이전 쪽</button>
+      <button id="next" class="btn">다음 쪽</button>
+    </div>
+    <div id="alt-box">
+      <h3>다른 후보</h3>
+      <div id="alts" class="alts"></div>
+    </div>
+    <h3>내 사진</h3>
+    <canvas id="photo-canvas"></canvas>
+  </section>
+
+  <footer class="muted">
+    오픈소스: <a href="https://github.com/opencv/opencv">OpenCV</a>(특징점 매칭·RANSAC, WebAssembly),
+    <a href="https://github.com/mozilla/pdf.js">pdf.js</a>(PDF 렌더링)
+  </footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
